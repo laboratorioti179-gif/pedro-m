@@ -9,9 +9,17 @@
   <title>Pedro M | Roupas & Acessórios</title>
   <link rel="icon" href="/assets/images/simbolo-pedro-m.webp" type="image/webp">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="/css/cinema.css">
+  <script type="module" src="/js/cinema.js"></script>
   <script type="module" src="/js/main.js"></script>
 </head>
 <body>
+  <div class="cinema-stage" aria-hidden="true">
+    <video id="store-film" muted playsinline preload="metadata" tabindex="-1" poster="/assets/videos/loja-poster.webp">
+      <source src="/assets/videos/loja.mp4" type="video/mp4">
+    </video>
+    <div class="cinema-shade"></div>
+  </div>
   <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
   <div class="intro" id="intro" aria-hidden="true" hidden>
     <div class="intro-glow"></div>
