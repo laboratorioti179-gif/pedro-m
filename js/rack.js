@@ -26,6 +26,22 @@ const allPhotos=[...new Set(Object.values(rackCatalog).flat().map(p=>p.photo))];
 async function cutout(url){
  if(cutoutCache.has(url))return cutoutCache.get(url);
  const task=(async()=>{
+  // A camiseta vermelha já possui transparência: não aplicar recorte ou CORS de canvas.
+  if(url.includes('purepng.com-red-t-shirtclothingt-shirtt-shirtdressfashionclothshirt-691522330526tyb03.png')){
+   for(const source of ['/assets/images/catalogo/camiseta-vermelha.png','/catalog-photo/1.img',url]){
+    try {
+     const img=new Image();
+     await new Promise((resolve,reject)=>{
+      const timer=setTimeout(()=>reject(new Error('timeout')),8000);
+      img.onload=()=>{clearTimeout(timer);resolve();};
+      img.onerror=()=>{clearTimeout(timer);reject(new Error('image'));};
+      img.src=source;
+     });
+     if(img.naturalWidth>10&&img.naturalHeight>10)return source;
+    }catch{}
+   }
+   return null;
+  }
   const idx=allPhotos.indexOf(url); const sources=idx>=0&&/^https:\/\//.test(url)?[`/catalog-photo/${idx}.img`,url]:[url];
   for(const source of sources){try{
    const src=new Image();src.crossOrigin='anonymous';src.src=source;
@@ -74,6 +90,10 @@ function makeItem(p,i){
  const price=p.price!=null&&Number.isFinite(Number(p.price))?currency.format(Number(p.price)):'Sob consulta';
  info.append(el('p','rack-price',price));
  if(p.demo)info.append(el('small','rack-demo-price','Preço ilustrativo'));
+ if(p.name==='Camiseta Essential Red'){
+  const credit=el('a','rack-demo-price','Foto: originalmichael / PurePNG');
+  credit.href='https://purepng.com/photo/3040/clothing-red-t-shirt';credit.target='_blank';credit.rel='noopener noreferrer';credit.style.display='block';info.append(credit);
+ }
  const link=el('a','rack-consult','Comprar');link.setAttribute('aria-label',`Comprar ${p.name}`);
  const msg=p.demo?`Olá! Vi ${p.name} no catálogo demonstrativo da Pedro M. Gostaria de consultar disponibilidade e preço real.`:`Olá! Gostaria de comprar ${p.name} da coleção ${title.textContent} da Pedro M${p.price!=null?` (${price})`:''}.`;
  link.href=validPhone?`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`:'#contato';

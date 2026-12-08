@@ -7,7 +7,7 @@ const sample=(category,slug)=>`https://cdn.dummyjson.com/product-images/${catego
 export const rackCatalog={
  'Camisetas':[
   item('Camiseta Essential Black','Gola redonda, manga curta e visual minimalista.',89.90,'https://www.lttstore.com/cdn/shop/files/SS_1.png?v=1747788003'),
-  item('Camiseta Essential Red','Vermelho liso, gola redonda e manga curta.',89.90,'https://www.cap-z.com.au/cdn/shop/products/5001_STAPLE_TEE_RED.jpg?v=1597584464&width=1896'),
+  item('Camiseta Essential Red','Vermelho liso, gola redonda e manga curta.',89.90,'https://purepng.com/public/uploads/large/purepng.com-red-t-shirtclothingt-shirtt-shirtdressfashionclothshirt-691522330526tyb03.png'),
   item('Camiseta Essential Sand','Tom areia, gola redonda e estilo versátil.',99.90,'https://modfactory.co/cdn/shop/files/002_Premium_L_Beige-1.jpg?v=1696315898'),
   item('Camiseta Graphic','Estampa frontal e estilo urbano.',119.90,sample('mens-shirts','gigabyte-aorus-men-tshirt')),
   item('Camisa Xadrez','Estampa xadrez e fechamento frontal.',139.90,sample('mens-shirts','blue-&-black-check-shirt')),
