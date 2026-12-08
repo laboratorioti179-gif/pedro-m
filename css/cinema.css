@@ -39,3 +39,9 @@ main,.footer {position:relative;z-index:1;}
 .header {z-index:20;}
 @media(max-width:720px){.cinema-stage{width:100%;height:100lvh;min-height:100%;}.cinema-stage .store-frame{object-position:center center;}.hero,.collections,.about,.contact{min-height:calc(100svh - var(--header));}.hero-grid,.collections-inner,.about-grid{min-width:0;}.contact{max-width:calc(100% - 36px);}.hero-grid{padding-block:48px 28px;}}
 @media(prefers-reduced-motion:reduce){.cinema-stage .store-frame{opacity:1;}}
+
+/* V12 — mobile: a persistent canvas instead of swapping image URLs while scrolling. */
+.cinema-stage .store-canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;pointer-events:none;}
+.cinema-stage.use-frames.canvas-ready .store-canvas{opacity:1;}
+.cinema-stage.use-frames.canvas-ready .store-frame{opacity:0;}
+@media(max-width:800px),(pointer:coarse){.cinema-stage{transform:translateZ(0);backface-visibility:hidden;}.cinema-stage .store-canvas{transform:translateZ(0);backface-visibility:hidden;}}
