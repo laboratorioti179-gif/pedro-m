@@ -20,12 +20,12 @@
     <video id="store-film" muted playsinline preload="metadata" tabindex="-1" poster="/assets/videos/loja-poster.webp">
       <source src="/assets/videos/loja.mp4" type="video/mp4">
     </video>
-    <div class="cinema-shade"></div>
+    <img id="store-frame" class="store-frame" src="/assets/videos/frames/000.webp" alt="" decoding="async"><div class="cinema-shade"></div>
   </div>
   <a class="skip-link" href="#inicio">Ir para o conteúdo</a>
   <div class="intro" id="intro" aria-hidden="true" hidden>
     <div class="intro-glow"></div>
-    <span class="intro-diamond intro-diamond-a" aria-hidden="true"></span><span class="intro-diamond intro-diamond-b" aria-hidden="true"></span><span class="intro-diamond intro-diamond-c" aria-hidden="true"></span><img src="/assets/images/simbolo-pedro-m.webp" alt="" width="269" height="322" class="intro-logo">
+    <div class="intro-logo-wrap"><img src="/assets/images/logo-abertura-transparente.webp" alt="Pedro M — Roupas &amp; Acessórios" width="468" height="422" class="intro-logo"><span class="intro-logo-shine" aria-hidden="true"></span></div>
     <span class="intro-line"></span>
     <button class="intro-skip" id="intro-skip" type="button" tabindex="-1">Pular abertura <span aria-hidden="true">↗</span></button>
   </div>
@@ -69,7 +69,7 @@
           <div class="rack-controls"><button class="rack-arrow" type="button" id="rack-prev" aria-label="Peças anteriores">&#8592;</button><button class="rack-arrow" type="button" id="rack-next" aria-label="Próximas peças">&#8594;</button><button class="rack-close" type="button" aria-label="Fechar coleção">Fechar <span aria-hidden="true">×</span></button></div>
         </div>
         <div class="rack-stage">
-          <div class="rack-scroll" id="rack-scroll" tabindex="0" role="region" aria-label="Coleção de peças suspensas; use as setas para navegar"><div class="rack-track" id="rack-track"></div></div>
+          <div class="rack-scroll" id="rack-scroll" tabindex="0" role="region" aria-label="Coleção de produtos; use as setas para navegar"><div class="rack-track" id="rack-track"></div></div>
         </div>
         <div class="wrap rack-footer"><span id="rack-count"></span><span class="rack-progress" aria-hidden="true"><i></i></span><span id="rack-demo">Peças ilustrativas • catálogo em preparação</span></div>
       </section>
