@@ -19,21 +19,77 @@ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
 const currency=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
 const phone=String(config.whatsapp||'').replace(/\D/g,'');
 const validPhone=/^[1-9]\d{9,14}$/.test(phone);
-const hanger=(clothing)=>clothing ? `<svg class="rack-hanger" viewBox="0 0 140 104" aria-hidden="true"><path d="M70 42V32C70 25 81 24 81 15C81 3 62 3 62 15" fill="none" stroke="#d8c79d" stroke-width="3" stroke-linecap="round"/><path d="M70 40L11 75Q5 81 16 82H124Q135 81 129 75Z" fill="#87643b" stroke="#c5a36b" stroke-width="3" stroke-linejoin="round"/></svg>` : `<svg class="rack-hanger" viewBox="0 0 140 104" aria-hidden="true"><path d="M70 40V32C70 25 81 24 81 15C81 3 62 3 62 15M70 40V75M46 75H94" fill="none" stroke="#d8c79d" stroke-width="3" stroke-linecap="round"/><path d="M46 75v22m48-22v22" stroke="#ad8950" stroke-width="2"/></svg>`;
+const hanger=(kind)=>kind==='top'? `<svg class="rack-hanger" viewBox="0 0 200 110" aria-hidden="true"><path d="M100 50V34c0-8 13-8 13-19a13 13 0 0 0-26 0" fill="none" stroke="#ddcba7" stroke-width="3.5" stroke-linecap="round"/><path d="M100 45Q95 48 85 54L12 94Q7 99 14 101L24 102 100 66 176 102 186 101Q193 99 188 94L115 54Q105 48 100 45Z" fill="#a57c49" stroke="#d7b477" stroke-width="2" stroke-linejoin="round"/><path d="M17 96L99 55 183 96" stroke="#f2d7a0" opacity=".55" fill="none" stroke-width="1.5"/></svg>` : kind==='bottom'? `<svg class="rack-hanger" viewBox="0 0 200 110" aria-hidden="true"><path d="M100 60V34c0-8 13-8 13-19a13 13 0 0 0-26 0" stroke="#ddcba7" stroke-width="3.5" stroke-linecap="round" fill="none"/><rect x="28" y="58" width="144" height="11" rx="4" fill="#a57c49" stroke="#e1be80" stroke-width="2"/><rect x="43" y="65" width="14" height="29" rx="3" fill="#cfb481" stroke="#694d29"/><rect x="143" y="65" width="14" height="29" rx="3" fill="#cfb481" stroke="#694d29"/></svg>` : '';
 const el=(tag,cls,text)=>{const node=document.createElement(tag); if(cls)node.className=cls;if(text!=null)node.textContent=text;return node;};
+// Nunca mostra a foto original opaca. Recorta o fundo uniforme e aparas transparentes.
+const cutoutCache=new Map();
+const allPhotos=[...new Set(Object.values(rackCatalog).flat().map(p=>p.photo))];
+async function cutout(url){
+ if(cutoutCache.has(url))return cutoutCache.get(url);
+ const task=(async()=>{
+  const sources=[url]; const idx=allPhotos.indexOf(url);
+  if(idx>=0&&/^https:\/\//.test(url))sources.push(`/catalog-photo/${idx}.img`);
+  for(const source of sources){try{
+   const src=new Image();src.crossOrigin='anonymous';src.src=source;
+   await Promise.race([src.decode(),new Promise((_,reject)=>setTimeout(()=>reject(Error('timeout')),10000))]);
+   const scale=Math.min(1,800/Math.max(src.naturalWidth,src.naturalHeight));
+   const w=Math.round(src.naturalWidth*scale),h=Math.round(src.naturalHeight*scale);
+   if(w<2||h<2)continue;
+   const c=document.createElement('canvas');c.width=w;c.height=h;const ctx=c.getContext('2d',{willReadFrequently:true});ctx.drawImage(src,0,0,w,h);
+   const im=ctx.getImageData(0,0,w,h),d=im.data;
+   const border=[];for(let x=0;x<w;x++){border.push(x,(h-1)*w+x);}for(let y=1;y<h-1;y++){border.push(y*w,y*w+w-1);}
+   const transparent=border.filter(i=>d[i*4+3]<32).length/border.length;
+   if(transparent<.90){
+    const samples=border.filter(i=>d[i*4+3]>230);if(!samples.length)continue;
+    const bg=[0,1,2].map(j=>{const v=samples.map(i=>d[i*4+j]).sort((a,b)=>a-b);return v[Math.floor(v.length/2)];});
+    const distance=i=>Math.max(...bg.map((v,j)=>Math.abs(v-d[i*4+j])));
+    if(Math.min(...bg)<175||Math.max(...bg)-Math.min(...bg)>38||samples.filter(i=>distance(i)<35).length/samples.length<.82)continue;
+    const seen=new Uint8Array(w*h),q=new Int32Array(w*h);let head=0,tail=0;
+    const add=i=>{if(seen[i])return;seen[i]=1;if(d[i*4+3]<32||distance(i)<=35)q[tail++]=i;};
+    border.forEach(add);
+    while(head<tail){const i=q[head++],x=i%w;d[i*4+3]=0;if(x>0)add(i-1);if(x<w-1)add(i+1);if(i>=w)add(i-w);if(i<w*(h-1))add(i+w);}
+   }
+   // Valida a transparência antes de expor a fotografia.
+   const edge=border.filter(i=>d[i*4+3]<32).length/border.length;
+   if(edge<.85)continue;
+   let l=w,r=-1,t=h,b=-1,opaque=0;for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>32){opaque++;l=Math.min(l,x);r=Math.max(r,x);t=Math.min(t,y);b=Math.max(b,y);}
+   if(r-l<8||b-t<8||opaque<w*h*.04)continue;
+   // Uma área retangular opaca quase inteira não é um recorte de produto.
+   if(opaque/((r-l+1)*(b-t+1))>.97)continue;
+   ctx.putImageData(im,0,0);const out=document.createElement('canvas');out.width=r-l+1;out.height=b-t+1;out.getContext('2d').drawImage(c,l,t,out.width,out.height,0,0,out.width,out.height);
+   return out.toDataURL('image/png');
+  }catch{}}
+  return null;
+ })();cutoutCache.set(url,task);return task;
+}
 function makeItem(p,i){
  const card=el('article','rack-item'+(p.clothing===false?'':' rack-clothing'));
- const hanging=el('div','rack-hanging'); hanging.innerHTML=hanger(p.clothing!==false);
- const photo=el('img','rack-product-art'); photo.src=p.photo; photo.alt=p.name; photo.draggable=false; photo.decoding='async';
- hanging.append(photo);
- const info=el('div','rack-info'); info.append(el('h4','',p.name));
- info.append(el('p','rack-detail',[p.color,p.sizes&&`Tamanhos: ${p.sizes}`].filter(Boolean).join(' • ')));
- info.append(el('p','rack-price',p.price!=null&&Number.isFinite(Number(p.price))?currency.format(Number(p.price)):'Sob consulta'));
- const link=el('a','rack-consult','Consultar peça ↗');
- const msg=`Olá! Gostaria de consultar ${p.name} da coleção ${title.textContent} da Pedro M.`;
+ if(p.kind)card.classList.add(`rack-kind-${p.kind}`);
+ const kind=p.clothing===false?'accessory':p.kind||'top';
+ const hanging=el('button','rack-hanging');hanging.type='button';hanging.setAttribute('aria-label',`Movimentar ${p.name}`);
+ hanging.innerHTML=hanger(kind);
+ const photo=el('img','rack-product-art');photo.alt=p.name;photo.draggable=false;photo.decoding='async';photo.hidden=true;
+ const visual=el('span','rack-photo-wrap');const unavailable=el('span','rack-photo-unavailable','Preparando foto…');
+ visual.append(photo,unavailable);hanging.append(visual);
+ if(p.photo)cutout(p.photo).then(result=>{if(!photo.isConnected)return;if(result){photo.src=result;photo.hidden=false;unavailable.hidden=true;visual.classList.add('is-cutout');}else unavailable.textContent='Foto recortada em preparação';});
+ else unavailable.textContent='Foto recortada em preparação';
+ const info=el('div','rack-info');info.append(el('h4','',p.name));
+ info.append(el('p','rack-detail',p.description||[p.color,p.sizes&&`Tamanhos: ${p.sizes}`].filter(Boolean).join(' • ')||'Consulte os detalhes da peça.'));
+ const price=p.price!=null&&Number.isFinite(Number(p.price))?currency.format(Number(p.price)):'Sob consulta';
+ info.append(el('p','rack-price',price));
+ if(p.demo)info.append(el('small','rack-demo-price','Preço ilustrativo'));
+ const link=el('a','rack-consult','Comprar');link.setAttribute('aria-label',`Comprar ${p.name}`);
+ const msg=p.demo?`Olá! Vi ${p.name} no catálogo demonstrativo da Pedro M. Gostaria de consultar disponibilidade e preço real.`:`Olá! Gostaria de comprar ${p.name} da coleção ${title.textContent} da Pedro M${p.price!=null?` (${price})`:''}.`;
  link.href=validPhone?`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`:'#contato';
  if(validPhone){link.target='_blank';link.rel='noopener noreferrer';}
- info.append(link); card.append(hanging,info); pieces.push({node:hanging,angle:0,v:0,phase:i}); return card;
+ else link.addEventListener('click',()=>{const pending=document.querySelector('#contact-pending');if(pending)pending.textContent=`Canal de compras em preparação. Peça selecionada: ${p.name}.`;});
+ info.append(link);card.append(hanging,info);
+ const piece={node:hanging,angle:0,v:0,phase:i,direction:1};pieces.push(piece);
+ hanging.addEventListener('click',()=>{
+  if(motion.matches)return;
+  piece.v=clamp(piece.v+piece.direction*5.4,-7,7);piece.direction*=-1;
+  if(!raf){lastFrame=0;raf=requestAnimationFrame(animate);}
+ });return card;
 }
 function updateControls(){
  const max=Math.max(0,scroller.scrollWidth-scroller.clientWidth), x=scroller.scrollLeft;
@@ -52,7 +108,7 @@ function show(card,index){
  products.forEach((p,i)=>track.append(makeItem(p,i)));
  if(!products.length)track.append(el('p','rack-detail','Coleção em preparação. Consulte nossa loja.'));
  count.textContent=`${products.length} ${products.length===1?'peça':'peças'}`;
- demo.hidden=!products.some(p=>p.demo);
+ demo.hidden=!products.some(p=>p.demo);demo.textContent="Fotos de referência · catálogo demonstrativo";
  panel.hidden=false;scroller.scrollLeft=0;lastX=0;lastT=performance.now();updateControls();
  requestAnimationFrame(()=>{updateControls();title.focus({preventScroll:true});panel.scrollIntoView({behavior:motion.matches?'auto':'smooth',block:'start'});});
 }
@@ -65,7 +121,7 @@ function advance(direction){const card=track.querySelector('.rack-item');const g
 prev.addEventListener('click',()=>advance(-1)); next.addEventListener('click',()=>advance(1));
 scroller.addEventListener('keydown',e=>{if(e.target===scroller&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();advance(e.key==='ArrowLeft'?-1:1);}});
 // Native touch scrolling; desktop grab and drag. Vertical wheel remains normal.
-scroller.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button'))return;drag={id:e.pointerId,x:e.clientX,start:scroller.scrollLeft,moved:false};});
+scroller.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0||e.target.closest('a,button:not(.rack-hanging)'))return;drag={id:e.pointerId,x:e.clientX,start:scroller.scrollLeft,moved:false};});
 scroller.addEventListener('pointermove',e=>{if(!drag||drag.id!==e.pointerId)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>5&&!drag.moved){drag.moved=true;scroller.classList.add('is-dragging');scroller.setPointerCapture(e.pointerId);}if(drag.moved){e.preventDefault();scroller.scrollLeft=drag.start-dx;}});
 function endDrag(e){if(!drag||drag.id!==e.pointerId)return;suppressClick=drag.moved;drag=null;scroller.classList.remove('is-dragging');if(scroller.hasPointerCapture(e.pointerId))scroller.releasePointerCapture(e.pointerId);setTimeout(()=>suppressClick=false,0);}
 ['pointerup','pointercancel','lostpointercapture'].forEach(name=>window.addEventListener(name,endDrag));

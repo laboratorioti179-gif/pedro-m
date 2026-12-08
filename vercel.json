@@ -3,5 +3,79 @@
   "framework": "vite",
   "installCommand": "npm install",
   "buildCommand": "npm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/catalog-photo/0.img",
+      "destination": "https://www.lttstore.com/cdn/shop/files/SS_1.png?v=1747788003"
+    },
+    {
+      "source": "/catalog-photo/1.img",
+      "destination": "https://colortex.ca/cdn/shop/products/mens-staple-t-shirt-colortex-screen-printing-and-embroidery-2.jpg?v=1694521716"
+    },
+    {
+      "source": "/catalog-photo/2.img",
+      "destination": "https://modfactory.co/cdn/shop/files/002_Premium_L_Beige-1.jpg?v=1696315898"
+    },
+    {
+      "source": "/catalog-photo/3.img",
+      "destination": "https://cdn.dummyjson.com/product-images/mens-shirts/gigabyte-aorus-men-tshirt/1.webp"
+    },
+    {
+      "source": "/catalog-photo/4.img",
+      "destination": "https://cdn.dummyjson.com/product-images/mens-shirts/blue-&-black-check-shirt/1.webp"
+    },
+    {
+      "source": "/catalog-photo/5.img",
+      "destination": "https://cdn.dummyjson.com/product-images/mens-shirts/man-short-sleeve-shirt/1.webp"
+    },
+    {
+      "source": "/catalog-photo/6.img",
+      "destination": "https://hrd-live.cdn.scayle.cloud/images/edf4acd8353eddaa80f8a3dc7cd122eb.jpg?bg=ffffff&brightness=1&height=1280&quality=75&width=960"
+    },
+    {
+      "source": "/catalog-photo/7.img",
+      "destination": "https://beigerue.com/cdn/shop/files/Flat_lay_of_men_s_black_cotton_cargo_pants_with_button_waist_and_flap_pockets_on_a_clean_background.png?v=1748665769&width=1920"
+    },
+    {
+      "source": "/catalog-photo/8.img",
+      "destination": "https://wornwear.patagonia.com/cdn/shop/files/jwrotjgxaolo6cg1d1cn.jpg?v=1724162922"
+    },
+    {
+      "source": "/catalog-photo/9.img",
+      "destination": "https://www.jcrew.com/s7-img-facade/BE050_BK0001?crop=0%2C0%2C512%2C0&hei=640"
+    },
+    {
+      "source": "/catalog-photo/10.img",
+      "destination": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-air-jordan-1-red-and-black/1.webp"
+    },
+    {
+      "source": "/catalog-photo/11.img",
+      "destination": "https://cdn.dummyjson.com/product-images/mens-shoes/puma-future-rider-trainers/1.webp"
+    },
+    {
+      "source": "/catalog-photo/12.img",
+      "destination": "https://cdn.dummyjson.com/product-images/mens-shoes/sports-sneakers-off-white-red/1.webp"
+    },
+    {
+      "source": "/catalog-photo/13.img",
+      "destination": "https://cdn.dummyjson.com/product-images/mens-shoes/nike-baseball-cleats/1.webp"
+    },
+    {
+      "source": "/catalog-photo/14.img",
+      "destination": "https://www.careyou.com.au/assets/full/8019-1black.png"
+    },
+    {
+      "source": "/catalog-photo/15.img",
+      "destination": "https://www.jlindebergusa.com/cdn/shop/files/FUAC15865_9999_002.jpg?v=1766731503&width=1445"
+    },
+    {
+      "source": "/catalog-photo/16.img",
+      "destination": "https://online.ramo.com.au/persistent/catalogue_images/products/c001hy_1.jpg"
+    },
+    {
+      "source": "/catalog-photo/17.img",
+      "destination": "https://tohl.in/cdn/shop/files/TMMS0005B3MD_1.png?v=1759003679&width=1500"
+    }
+  ]
 }

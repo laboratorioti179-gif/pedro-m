@@ -48,3 +48,38 @@
  .rack-footer { gap:9px; font-size:9px; }
 }
 @media(prefers-reduced-motion:reduce) { .rack-hanging {transform:none!important} .collection-rack {animation:none!important} }
+/* V6: fotos de produto e ficha comercial abaixo de cada peça. */
+.rack-photo-wrap { height:clamp(185px,24vw,300px); display:flex; align-items:flex-start; justify-content:center; position:relative; }
+.rack-photo-wrap .rack-product-art { width:100%; height:100%; object-fit:contain; object-position:center top; display:block; }
+.rack-photo-wrap .rack-product-art[hidden], .rack-photo-unavailable[hidden] { display:none!important; }
+.rack-photo-unavailable { align-self:center; color:#d5bb7d; font-size:12px; padding:12px; text-align:center; border:1px dashed #d5bb7d60; }
+.rack-kind-bottom .rack-hanger { margin-bottom:-10px; }
+.rack-kind-bottom .rack-photo-wrap { height:clamp(185px,24vw,300px); }
+.rack-kind-accessory .rack-photo-wrap { align-items:center; }
+.rack-kind-accessory .rack-photo-wrap .rack-product-art { object-position:center; }
+.rack-info { display:flex; flex-direction:column; align-items:center; min-height:204px; padding:18px 10px 14px; background:linear-gradient(180deg,#080808d9,#08080883); }
+.rack-info h4 { min-height:2.4em; display:grid; place-items:center; font-size:19px; margin-bottom:6px; }
+.rack-info .rack-detail { font-size:12px; line-height:1.45; min-height:2.9em; max-width:28ch; margin-bottom:10px; }
+.rack-info .rack-price { font-size:21px; line-height:1.2; letter-spacing:-.02em; margin-bottom:3px; }
+.rack-demo-price { color:#d6c6a8; font-size:10px; margin-bottom:10px; }
+.rack-info .rack-consult { display:flex; justify-content:center; align-items:center; width:100%; max-width:240px; min-height:42px; margin-top:auto; padding:10px 14px; border:1px solid #d5bb7d; background:linear-gradient(110deg,#ae8b4c,#e3cd91,#b99a5b); color:#151109; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; transition:filter .2s,box-shadow .2s; }
+.rack-info .rack-consult:hover,.rack-info .rack-consult:focus-visible { filter:brightness(1.13); box-shadow:0 0 18px #d5bb7d55; }
+@media(max-width:720px) { .rack-photo-wrap,.rack-kind-bottom .rack-photo-wrap {height:220px;} .rack-info{min-height:210px;} }
+
+/* V7 — cabides independentes, sem travessão. */
+.rack-rail {display:none!important;}
+.rack-track {gap:clamp(30px,5vw,82px);padding-top:18px;padding-bottom:20px;}
+.rack-item {flex-basis:clamp(230px,24vw,320px);width:clamp(230px,24vw,320px);}
+.rack-hanging {display:block;width:100%;height:clamp(295px,33vw,420px);border:0;background:transparent;color:inherit;padding:0;position:relative;transform-origin:50% 12px;pointer-events:auto;cursor:pointer;appearance:none;overflow:visible;outline-offset:5px;-webkit-tap-highlight-color:transparent;}
+.rack-hanging:focus-visible {outline:1px solid var(--gold);border-radius:8px;}
+.rack-hanger {position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);width:65%;height:auto;margin:0!important;filter:drop-shadow(0 4px 5px #000a);}
+.rack-photo-wrap,.rack-kind-bottom .rack-photo-wrap {position:absolute;z-index:2;top:clamp(52px,6vw,77px);left:0;width:100%;height:calc(100% - clamp(52px,6vw,77px));align-items:flex-start;display:flex;justify-content:center;}
+.rack-photo-wrap .rack-product-art {width:100%;height:100%;object-fit:contain;object-position:center top;filter:drop-shadow(0 9px 10px #0009);}
+.rack-kind-bottom .rack-hanger {z-index:3;width:66%;}
+.rack-kind-bottom .rack-photo-wrap {top:clamp(64px,7vw,92px);height:calc(100% - clamp(64px,7vw,92px));}
+.rack-kind-bottom .rack-product-art {width:65%;}
+.rack-kind-accessory .rack-photo-wrap {top:12%;height:88%;align-items:center;}
+.rack-kind-accessory .rack-product-art {width:90%;object-position:center;}
+.rack-photo-unavailable {align-self:center;}
+.rack-info {margin-top:14px;}
+@media(max-width:720px){.rack-track{gap:32px;padding-inline:24px;}.rack-item{width:230px;flex-basis:230px;}.rack-hanging{height:310px;}.rack-photo-wrap{top:55px;height:255px;}.rack-kind-bottom .rack-photo-wrap{top:67px;height:243px;}}
