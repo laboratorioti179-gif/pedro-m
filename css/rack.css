@@ -1,4 +1,4 @@
-/* Cabideiro Pedro M: seção independente, sem alterar o vídeo ou as demais áreas. */
+/* V8 — peças individuais, sem cabides e sem barra superior */
 #colecoes { width:100%; margin-inline:auto; overflow:clip; }
 #colecoes .collections-inner { flex:none; }
 #category-grid .category[aria-expanded="true"] { border-color:var(--gold); box-shadow:inset 0 0 28px #d5bb7d14; }
@@ -15,71 +15,35 @@
 .rack-close span { margin-left:6px; font-size:18px; }
 .rack-arrow:disabled { opacity:.3; cursor:default; }
 .rack-arrow:not(:disabled):hover,.rack-close:hover { background:var(--gold); color:#111; }
-.rack-stage { position:relative; isolation:isolate; --rail-top:16px; }
-.rack-rail { position:absolute; z-index:2; pointer-events:none; left:0; right:0; top:var(--rail-top); height:9px; background:linear-gradient(180deg,#6e5429 0%,#e6d4a0 23%,#a17c43 46%,#3e2a13 77%,#ad8950 100%); box-shadow:0 2px 5px #000b,0 8px 16px #0007; }
+.rack-stage { position:relative; isolation:isolate; }
 .rack-scroll { position:relative; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; cursor:grab; overscroll-behavior-x:contain; touch-action:pan-x pan-y; scroll-snap-type:x proximity; }
 .rack-scroll::-webkit-scrollbar { display:none; }
 .rack-scroll.is-dragging { cursor:grabbing; scroll-snap-type:none; user-select:none; }
-.rack-track { display:flex; align-items:start; gap:clamp(20px,3vw,48px); width:max-content; min-width:100%; padding:0 max(22px,calc((100vw - var(--wrap))/2)) 14px; }
-.rack-item { flex:0 0 clamp(205px,22vw,300px); width:clamp(205px,22vw,300px); min-width:0; scroll-snap-align:center; }
-.rack-hanging { transform-origin:50% 21px; transform:rotate(var(--swing,0deg)); position:relative; padding-top:0; pointer-events:none; }
-.rack-hanger { display:block; width:132px; height:98px; margin:0 auto -23px; overflow:visible; filter:drop-shadow(0 3px 4px #0007); }
-.rack-product-art { height:clamp(185px,24vw,300px); width:100%; object-fit:contain; filter:drop-shadow(0 10px 13px #0009); position:relative; user-select:none; -webkit-user-drag:none; }
-.rack-item:not(.rack-clothing) .rack-hanger { margin-bottom:-12px; }
-.rack-item:not(.rack-clothing) .rack-product-art { height:clamp(185px,24vw,300px); object-position:center 22%; }
-.rack-info { position:relative; padding:17px 12px 12px; border-top:1px solid #d5bb7d60; background:linear-gradient(180deg,#080808b0,#08080848); text-align:center; min-height:134px; }
-.rack-info h4 { color:#faf6ed; font:400 20px/1.2 Georgia,serif; margin:0 0 7px; }
-.rack-detail { color:#e4ddcf; font-size:11px; margin:0 0 6px; }
-.rack-price { color:var(--gold-light); font-size:14px; font-weight:600; margin:0 0 8px; }
-.rack-consult { display:inline-flex; align-items:center; color:var(--gold); font-size:11px; border-bottom:1px solid #d5bb7d75; padding:2px 0; cursor:pointer; }
-.rack-footer { display:flex; align-items:center; gap:16px; color:#e6ddcd; font-size:10px; letter-spacing:.035em; }
-.rack-progress { position:relative; flex:1; height:2px; background:#d5bb7d30; overflow:hidden; }
-.rack-progress i { height:100%; position:absolute; background:var(--gold); width:var(--rack-thumb,100%); left:var(--rack-offset,0%); }
-#rack-demo { text-align:right; }
-@media(max-width:720px) {
- .collection-rack { margin-top:26px; padding-top:23px; }
- .rack-header { align-items:flex-start; flex-wrap:wrap; margin-bottom:14px; gap:12px; }
- .rack-controls { margin-left:auto; }
- .rack-arrow { min-height:38px; width:39px; }
- .rack-close { min-height:38px; }
- .rack-track { padding-inline:25px; gap:22px; }
- .rack-item { flex-basis:220px; width:220px; }
- .rack-product-art,.rack-item:not(.rack-clothing) .rack-product-art { height:220px; }
- .rack-footer { gap:9px; font-size:9px; }
+.rack-track { display:flex; align-items:start; gap:clamp(22px,3vw,42px); width:max-content; min-width:100%; padding:0 max(22px,calc((100vw - var(--wrap))/2)) 14px; }
+.rack-item { flex:0 0 clamp(220px,24vw,300px); width:clamp(220px,24vw,300px); min-width:0; display:flex; flex-direction:column; align-items:center; scroll-snap-align:start; }
+.rack-piece { --swing:0deg; position:relative; width:100%; min-height:320px; display:grid; place-items:center; background:transparent; border:0; padding:0; margin:0 0 12px; cursor:pointer; transform-origin:50% 10%; transform:rotate(var(--swing)); transition:filter .25s ease, transform .2s ease; }
+.rack-piece:focus-visible { outline:2px solid var(--gold-light); outline-offset:6px; }
+.rack-piece:hover { filter:drop-shadow(0 14px 24px rgba(0,0,0,.24)); }
+.rack-piece-glow { position:absolute; inset:18% 8% 12%; border-radius:50%; background:radial-gradient(ellipse at center,rgba(213,187,125,.16),transparent 68%); filter:blur(16px); pointer-events:none; }
+.rack-product-art { width:min(90%,250px); height:auto; display:block; position:relative; z-index:1; }
+.rack-svg-shirt { overflow:visible; }
+.rack-info { width:100%; text-align:center; padding-top:2px; }
+.rack-info h4 { margin:0 0 8px; color:var(--gold-light); font:400 23px/1.18 Georgia,serif; letter-spacing:-.025em; }
+.rack-detail { margin:0 auto 12px; max-width:240px; color:#ded7c8; font-size:12px; line-height:1.55; }
+.rack-price { margin:0 0 12px; color:#fff4d2; font-size:18px; letter-spacing:.02em; }
+.rack-consult { display:inline-flex; justify-content:center; align-items:center; min-width:130px; min-height:42px; padding:12px 20px; border:1px solid #d5bb7da3; color:var(--gold-light); font-size:11px; letter-spacing:.16em; text-transform:uppercase; transition:transform .2s ease, background .2s ease,color .2s ease; }
+.rack-consult:hover { background:var(--gold); color:#111; transform:translateY(-2px); }
+.rack-footer { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:18px; color:#cabfa8; font-size:11px; letter-spacing:.12em; text-transform:uppercase; }
+.rack-progress { position:relative; flex:1; min-width:110px; max-width:380px; height:2px; background:#d5bb7d29; overflow:hidden; }
+.rack-progress i { position:absolute; top:0; left:0; height:100%; width:var(--rack-thumb,15%); background:linear-gradient(90deg,#8e6e3c,#e9d7a4,#8e6e3c); transform:translateX(calc(var(--rack-offset,0) * 1%)); }
+@media(max-width:720px){
+  .collection-rack { margin-top:32px; padding-block:24px 18px; }
+  .rack-header { display:block; }
+  .rack-controls { margin-top:15px; }
+  .rack-track { gap:18px; padding-inline:max(18px,calc((100vw - var(--wrap))/2)); }
+  .rack-item { flex-basis:min(83vw,300px); width:min(83vw,300px); }
+  .rack-piece { min-height:280px; }
+  .rack-product-art { width:min(88%,220px); }
+  .rack-footer { flex-wrap:wrap; justify-content:center; gap:10px 15px; text-align:center; }
 }
-@media(prefers-reduced-motion:reduce) { .rack-hanging {transform:none!important} .collection-rack {animation:none!important} }
-/* V6: fotos de produto e ficha comercial abaixo de cada peça. */
-.rack-photo-wrap { height:clamp(185px,24vw,300px); display:flex; align-items:flex-start; justify-content:center; position:relative; }
-.rack-photo-wrap .rack-product-art { width:100%; height:100%; object-fit:contain; object-position:center top; display:block; }
-.rack-photo-wrap .rack-product-art[hidden], .rack-photo-unavailable[hidden] { display:none!important; }
-.rack-photo-unavailable { align-self:center; color:#d5bb7d; font-size:12px; padding:12px; text-align:center; border:1px dashed #d5bb7d60; }
-.rack-kind-bottom .rack-hanger { margin-bottom:-10px; }
-.rack-kind-bottom .rack-photo-wrap { height:clamp(185px,24vw,300px); }
-.rack-kind-accessory .rack-photo-wrap { align-items:center; }
-.rack-kind-accessory .rack-photo-wrap .rack-product-art { object-position:center; }
-.rack-info { display:flex; flex-direction:column; align-items:center; min-height:204px; padding:18px 10px 14px; background:linear-gradient(180deg,#080808d9,#08080883); }
-.rack-info h4 { min-height:2.4em; display:grid; place-items:center; font-size:19px; margin-bottom:6px; }
-.rack-info .rack-detail { font-size:12px; line-height:1.45; min-height:2.9em; max-width:28ch; margin-bottom:10px; }
-.rack-info .rack-price { font-size:21px; line-height:1.2; letter-spacing:-.02em; margin-bottom:3px; }
-.rack-demo-price { color:#d6c6a8; font-size:10px; margin-bottom:10px; }
-.rack-info .rack-consult { display:flex; justify-content:center; align-items:center; width:100%; max-width:240px; min-height:42px; margin-top:auto; padding:10px 14px; border:1px solid #d5bb7d; background:linear-gradient(110deg,#ae8b4c,#e3cd91,#b99a5b); color:#151109; font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:.12em; transition:filter .2s,box-shadow .2s; }
-.rack-info .rack-consult:hover,.rack-info .rack-consult:focus-visible { filter:brightness(1.13); box-shadow:0 0 18px #d5bb7d55; }
-@media(max-width:720px) { .rack-photo-wrap,.rack-kind-bottom .rack-photo-wrap {height:220px;} .rack-info{min-height:210px;} }
-
-/* V7 — cabides independentes, sem travessão. */
-.rack-rail {display:none!important;}
-.rack-track {gap:clamp(30px,5vw,82px);padding-top:18px;padding-bottom:20px;}
-.rack-item {flex-basis:clamp(230px,24vw,320px);width:clamp(230px,24vw,320px);}
-.rack-hanging {display:block;width:100%;height:clamp(295px,33vw,420px);border:0;background:transparent;color:inherit;padding:0;position:relative;transform-origin:50% 12px;pointer-events:auto;cursor:pointer;appearance:none;overflow:visible;outline-offset:5px;-webkit-tap-highlight-color:transparent;}
-.rack-hanging:focus-visible {outline:1px solid var(--gold);border-radius:8px;}
-.rack-hanger {position:absolute;z-index:1;top:0;left:50%;transform:translateX(-50%);width:65%;height:auto;margin:0!important;filter:drop-shadow(0 4px 5px #000a);}
-.rack-photo-wrap,.rack-kind-bottom .rack-photo-wrap {position:absolute;z-index:2;top:clamp(52px,6vw,77px);left:0;width:100%;height:calc(100% - clamp(52px,6vw,77px));align-items:flex-start;display:flex;justify-content:center;}
-.rack-photo-wrap .rack-product-art {width:100%;height:100%;object-fit:contain;object-position:center top;filter:drop-shadow(0 9px 10px #0009);}
-.rack-kind-bottom .rack-hanger {z-index:3;width:66%;}
-.rack-kind-bottom .rack-photo-wrap {top:clamp(64px,7vw,92px);height:calc(100% - clamp(64px,7vw,92px));}
-.rack-kind-bottom .rack-product-art {width:65%;}
-.rack-kind-accessory .rack-photo-wrap {top:12%;height:88%;align-items:center;}
-.rack-kind-accessory .rack-product-art {width:90%;object-position:center;}
-.rack-photo-unavailable {align-self:center;}
-.rack-info {margin-top:14px;}
-@media(max-width:720px){.rack-track{gap:32px;padding-inline:24px;}.rack-item{width:230px;flex-basis:230px;}.rack-hanging{height:310px;}.rack-photo-wrap{top:55px;height:255px;}.rack-kind-bottom .rack-photo-wrap{top:67px;height:243px;}}
+@media(prefers-reduced-motion:reduce){ .rack-piece, .rack-consult { transition:none; } }
