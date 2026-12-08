@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="/css/cinema.css">
   <script type="module" src="/js/cinema.js"></script>
   <script type="module" src="/js/main.js"></script>
+  <link rel="stylesheet" href="/css/rack.css">
+  <script type="module" src="/js/rack.js"></script>
 </head>
 <body>
   <div class="cinema-stage" aria-hidden="true">
@@ -55,10 +57,23 @@
       </div>
       <div class="hero-footer wrap"><span>PEDRO M / ESTILO AUTÊNTICO</span><a href="#colecoes" aria-label="Rolar para coleções">DESCUBRA <span aria-hidden="true">↓</span></a></div>
     </section>
-    <section class="collections section wrap" id="colecoes" aria-labelledby="collections-title">
+    <section class="collections section" id="colecoes" aria-labelledby="collections-title">
+      <div class="wrap collections-inner">
       <div class="section-heading reveal"><div><p class="eyebrow"><span></span> EXPLORE O UNIVERSO PEDRO M</p><h2 id="collections-title">Encontre seu <em>estilo.</em></h2></div><p>Escolha uma categoria e descubra novas possibilidades para o seu visual.</p></div>
       <div class="category-grid" id="category-grid"></div>
       <noscript><p>Camisetas, calças, calçados e acessórios. Entre em contato para consultar a coleção.</p></noscript>
+      </div>
+      <section class="collection-rack" id="collection-rack" aria-labelledby="rack-title" hidden>
+        <div class="wrap rack-header">
+          <div><p class="eyebrow"><span></span> EXPLORE A COLEÇÃO</p><h3 id="rack-title" tabindex="-1"></h3><p class="rack-instruction">Arraste para os lados e explore as peças.</p></div>
+          <div class="rack-controls"><button class="rack-arrow" type="button" id="rack-prev" aria-label="Peças anteriores">&#8592;</button><button class="rack-arrow" type="button" id="rack-next" aria-label="Próximas peças">&#8594;</button><button class="rack-close" type="button" aria-label="Fechar coleção">Fechar <span aria-hidden="true">×</span></button></div>
+        </div>
+        <div class="rack-stage">
+          <div class="rack-rail" aria-hidden="true"></div>
+          <div class="rack-scroll" id="rack-scroll" tabindex="0" role="region" aria-label="Cabideiro de produtos; use as setas para navegar"><div class="rack-track" id="rack-track"></div></div>
+        </div>
+        <div class="wrap rack-footer"><span id="rack-count"></span><span class="rack-progress" aria-hidden="true"><i></i></span><span id="rack-demo">Peças ilustrativas • catálogo em preparação</span></div>
+      </section>
     </section>
     <section class="about section" id="sobre" aria-labelledby="about-title"><div class="wrap about-grid reveal"><div class="about-art"><img src="/assets/images/simbolo-pedro-m.webp" alt="Símbolo Pedro M" width="269" height="322" loading="lazy"></div><div><p class="eyebrow"><span></span> A MARCA</p><h2 id="about-title">Estilo que<br><em>fala por você.</em></h2><p>A Pedro M é um espaço para quem valoriza personalidade na hora de se vestir. Roupas e acessórios que fazem parte da sua identidade.</p><a href="#contato" class="text-link">Conheça nosso atendimento <span aria-hidden="true">↗</span></a></div></div></section>
     <section class="contact section wrap" id="contato" aria-labelledby="contact-title"><div class="contact-inner reveal"><p class="eyebrow"><span></span> VAMOS CONVERSAR</p><h2 id="contact-title">Seu próximo <em>look.</em></h2><p>Consulte peças, tamanhos e novidades pelo nosso atendimento.</p><a class="button button-gold" id="whatsapp-link" href="#contato" hidden>Fale pelo WhatsApp <span aria-hidden="true">↗</span></a><p class="contact-pending" id="contact-pending">Canal de atendimento em preparação.</p><a class="text-link" id="instagram-link" hidden>Instagram <span aria-hidden="true">↗</span></a></div></section>

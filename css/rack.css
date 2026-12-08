@@ -1,0 +1,50 @@
+/* Cabideiro Pedro M: seção independente, sem alterar o vídeo ou as demais áreas. */
+#colecoes { width:100%; margin-inline:auto; overflow:clip; }
+#colecoes .collections-inner { flex:none; }
+#category-grid .category[aria-expanded="true"] { border-color:var(--gold); box-shadow:inset 0 0 28px #d5bb7d14; }
+.collection-rack { margin-top:44px; padding-block:32px 20px; background:linear-gradient(180deg,#080808ba,#08080826 55%,#080808cc); border-block:1px solid #d5bb7d38; scroll-margin-top:12px; animation:rack-in .45s ease both; }
+@keyframes rack-in { from {opacity:0; transform:translateY(12px)} to {opacity:1; transform:none} }
+.rack-header { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:23px; }
+.rack-header .eyebrow { margin-bottom:8px; }
+#rack-title { font:400 clamp(30px,4vw,52px)/1.05 Georgia,serif; color:var(--gold-light); letter-spacing:-.035em; margin:0; }
+.rack-instruction { color:#e6dfd0; font-size:12px; margin:9px 0 0; }
+.rack-controls { display:flex; gap:8px; align-items:center; }
+.rack-arrow,.rack-close { border:1px solid #d5bb7d75; color:var(--gold-light); background:#0c0b09b8; cursor:pointer; min-height:42px; transition:background .2s,color .2s; }
+.rack-arrow { width:44px; font-size:22px; }
+.rack-close { padding-inline:13px; font-size:12px; white-space:nowrap; }
+.rack-close span { margin-left:6px; font-size:18px; }
+.rack-arrow:disabled { opacity:.3; cursor:default; }
+.rack-arrow:not(:disabled):hover,.rack-close:hover { background:var(--gold); color:#111; }
+.rack-stage { position:relative; isolation:isolate; --rail-top:16px; }
+.rack-rail { position:absolute; z-index:2; pointer-events:none; left:0; right:0; top:var(--rail-top); height:9px; background:linear-gradient(180deg,#6e5429 0%,#e6d4a0 23%,#a17c43 46%,#3e2a13 77%,#ad8950 100%); box-shadow:0 2px 5px #000b,0 8px 16px #0007; }
+.rack-scroll { position:relative; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; cursor:grab; overscroll-behavior-x:contain; touch-action:pan-x pan-y; scroll-snap-type:x proximity; }
+.rack-scroll::-webkit-scrollbar { display:none; }
+.rack-scroll.is-dragging { cursor:grabbing; scroll-snap-type:none; user-select:none; }
+.rack-track { display:flex; align-items:start; gap:clamp(20px,3vw,48px); width:max-content; min-width:100%; padding:0 max(22px,calc((100vw - var(--wrap))/2)) 14px; }
+.rack-item { flex:0 0 clamp(205px,22vw,300px); width:clamp(205px,22vw,300px); min-width:0; scroll-snap-align:center; }
+.rack-hanging { transform-origin:50% 21px; transform:rotate(var(--swing,0deg)); position:relative; padding-top:0; pointer-events:none; }
+.rack-hanger { display:block; width:132px; height:98px; margin:0 auto -23px; overflow:visible; filter:drop-shadow(0 3px 4px #0007); }
+.rack-product-art { height:clamp(185px,24vw,300px); width:100%; object-fit:contain; filter:drop-shadow(0 10px 13px #0009); position:relative; user-select:none; -webkit-user-drag:none; }
+.rack-item:not(.rack-clothing) .rack-hanger { margin-bottom:-12px; }
+.rack-item:not(.rack-clothing) .rack-product-art { height:clamp(185px,24vw,300px); object-position:center 22%; }
+.rack-info { position:relative; padding:17px 12px 12px; border-top:1px solid #d5bb7d60; background:linear-gradient(180deg,#080808b0,#08080848); text-align:center; min-height:134px; }
+.rack-info h4 { color:#faf6ed; font:400 20px/1.2 Georgia,serif; margin:0 0 7px; }
+.rack-detail { color:#e4ddcf; font-size:11px; margin:0 0 6px; }
+.rack-price { color:var(--gold-light); font-size:14px; font-weight:600; margin:0 0 8px; }
+.rack-consult { display:inline-flex; align-items:center; color:var(--gold); font-size:11px; border-bottom:1px solid #d5bb7d75; padding:2px 0; cursor:pointer; }
+.rack-footer { display:flex; align-items:center; gap:16px; color:#e6ddcd; font-size:10px; letter-spacing:.035em; }
+.rack-progress { position:relative; flex:1; height:2px; background:#d5bb7d30; overflow:hidden; }
+.rack-progress i { height:100%; position:absolute; background:var(--gold); width:var(--rack-thumb,100%); left:var(--rack-offset,0%); }
+#rack-demo { text-align:right; }
+@media(max-width:720px) {
+ .collection-rack { margin-top:26px; padding-top:23px; }
+ .rack-header { align-items:flex-start; flex-wrap:wrap; margin-bottom:14px; gap:12px; }
+ .rack-controls { margin-left:auto; }
+ .rack-arrow { min-height:38px; width:39px; }
+ .rack-close { min-height:38px; }
+ .rack-track { padding-inline:25px; gap:22px; }
+ .rack-item { flex-basis:220px; width:220px; }
+ .rack-product-art,.rack-item:not(.rack-clothing) .rack-product-art { height:220px; }
+ .rack-footer { gap:9px; font-size:9px; }
+}
+@media(prefers-reduced-motion:reduce) { .rack-hanging {transform:none!important} .collection-rack {animation:none!important} }
