@@ -29,11 +29,9 @@ import './config.js';
     skip.tabIndex = -1;
     if (document.activeElement === skip) $('.skip-link').focus({preventScroll:true});
     setTimeout(() => { intro.hidden = true; }, 700);
-    if (config.intro?.oncePerSession) { try { sessionStorage.setItem('pedro-m-intro-v9','seen'); } catch (_) {} }
   }
-  let seen = false;
-  try { seen = sessionStorage.getItem('pedro-m-intro-v9') === 'seen'; } catch (_) {}
-  if (config.intro?.enabled && !reducedMotion && !(seen && config.intro.oncePerSession) && !location.hash) {
+  // Exibe a abertura a cada carregamento, inclusive ao atualizar uma seção.
+  if (config.intro?.enabled && !reducedMotion) {
     intro.hidden = false;
     intro.setAttribute('aria-hidden','false');
     skip.tabIndex = 0;
